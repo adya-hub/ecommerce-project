@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title> Online Store </title>
+    </head>
+
+    <body>
+<h1> My Store </h1>
+
+<button onclick="loadProducts()">Show Products</button>
+<ul id="Products"> </ul>
+
+<script>
+
+    function loadProducts(){
+fetch("http://localhost:5000/products")
+.then(res => res.json())
+.then(data => {
+let list = document.getElementById("products")
+list.innerHTML=""
+
+data.forEach(p=>{
+let li = document.createElement("li")
+li.innerText = p.name + " - ₹" + p.price
+list.appendChild(li)
+ src="{{ url_for('static', filename='script.js') }}"
+})
+})
+}
+
+</script>
+</body>
+</html>
